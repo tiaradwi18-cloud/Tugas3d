@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proses Distilasi Interaktif</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #1a1a2e; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        
+        .container {
+            width: 916px; height: 516px;
+            background: linear-gradient(135deg, #ffffff, #f0f4f8);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            display: flex;
+            overflow: hidden;
+            border: 4px solid #fff;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 260px;
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item {
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+            background: rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .menu-item:hover { background: #3498db; }
+
+        /* Main Content Styling */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 { color: #2c3e50; margin-bottom: 15px; border-bottom: 3px solid #3498db; display: inline-block; }
+
+        /* AR/3D Container */
+        .ar-container {
+            flex: 1;
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+            border: 5px solid #3498db;
+        }
+
+        iframe { width: 100%; height: 100%; border: none; }
+
+        .hidden { display: none; }
+        
+        .eval-box { background: #ecf0f1; padding: 20px; border-radius: 10px; }
+        .option { margin: 10px 0; padding: 10px; background: white; border-radius: 5px; cursor: pointer; border: 1px solid #bdc3c7; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="sidebar">
+        <div>
+            <h3 style="margin-bottom: 20px;">Menu Materi</h3>
+            <div class="menu-item" onclick="show('tujuan')">Tujuan</div>
+            <div class="menu-item" onclick="show('teori')">Teori</div>
+            <div class="menu-item" onclick="show('simulasi')">Simulasi 3D/AR</div>
+            <div class="menu-item" onclick="show('evaluasi')">Evaluasi</div>
+        </div>
+        <div style="font-size: 0.8em; opacity: 0.7;">Tiara Dwi Novianti<br>SMAN 6 Samarinda</div>
+    </div>
+
+    <div class="content-area">
+        <div id="tujuan" class="page">
+            <h2>Tujuan Pembelajaran</h2>
+            <p>Memahami proses distilasi sebagai metode pemisahan zat berdasarkan titik didih.</p>
+        </div>
+
+        <div id="teori" class="page hidden">
+            <h2>Teori Distilasi</h2>
+            <p>Distilasi melibatkan proses penguapan dan pengembunan untuk memisahkan campuran cair yang homogen.</p>
+        </div>
+
+        <div id="simulasi" class="page">
+            <h2>Simulasi 3D/AR</h2>
+            <div class="ar-container">
+                <iframe src="https://asblr.com/kn1PaE0" allow="camera; microphone; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div id="evaluasi" class="page hidden">
+            <h2>Evaluasi Soal</h2>
+            <div class="eval-box">
+                <p>Apa fungsi dari kondensor dalam alat distilasi?</p>
+                <div class="option">A. Memanaskan campuran</div>
+                <div class="option">B. Mengukur suhu</div>
+                <div class="option">C. Mendinginkan uap menjadi cair</div>
+                <div class="option">D. Menampung residu</div>
+                <div class="option">E. Menghambat penguapan</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function show(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
